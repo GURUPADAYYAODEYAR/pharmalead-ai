@@ -31,6 +31,10 @@ Open [the local workspace](http://127.0.0.1:8000). Choose **Open manager demo** 
 
 [Lead decision screenshot](demo/lead-decision.png) · [Mobile screenshot](demo/mobile.png)
 
+## Sales chatbot via OpenRouter
+
+Set OPENROUTER_API_KEY in your local .env or the deployed service's environment, then start or restart the server. OPENROUTER_MODEL defaults to openrouter/free and can be set to another OpenRouter model ID. Select **Sales chatbot** in the sidebar. Chat uses a bounded conversation history and either one accessible lead or up to 20 of the highest-ranked leads you can access. It sends the necessary structured demo details to OpenRouter and uses read-only access. Promotional drafts remain in the separate consent-gated Copilot.
+
 ## How it works
 
 ~~~text
@@ -84,6 +88,6 @@ Configuration examples are in .env.example. Keep local defaults bound to loopbac
 
 ## Attribution and event submission
 
-OpenAI Codex assisted with implementation, review, and documentation. The optional runtime GenAI uses the OpenAI API. The npm and Python dependency files identify React, Vite, Lucide, FastAPI, SQLAlchemy, psycopg, pypdf, scikit-learn, and supporting libraries. The model fixture generator and fictional sales data are included in source.
+OpenAI Codex assisted with implementation, review, and documentation. Optional runtime GenAI uses the OpenAI API for enrichment and the lead Copilot, and OpenRouter for the Sales chatbot. The npm and Python dependency files identify React, Vite, Lucide, FastAPI, SQLAlchemy, psycopg, pypdf, scikit-learn, and supporting libraries. The model fixture generator and fictional sales data are included in source.
 
 For the organizer submission, provide the public repository, working demo link once launched, pitch deck, and screenshots or demo video. See [the judge walkthrough](#judge-walkthrough) and [pitch outline](demo/PITCH.md). The team lead submits through the organizer form before the event deadline.

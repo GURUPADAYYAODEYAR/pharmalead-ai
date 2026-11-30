@@ -15,10 +15,11 @@ from pypdf import PdfReader
 from sqlalchemy import select
 from starlette.middleware.sessions import SessionMiddleware
 
+from .chat import ChatRequest, chat_config, generate_reply
 from .intelligence import ACTIONS, CONSENTS, DEFAULT_WEIGHTS, STAGES, Intake, advise, conversion_model, interpret
 from .store import Alert, Event, ImportReceipt, Lead, Policy, Rep, Task, now, transaction
 from .workflow import (DIRECTORY, ROOT, TERMINAL, assign, candidate_reps, capture_batch, event, followups,
-                       initialize, lead_order, qualify, route, serialize, today)
+                       initialize, lead_order, qualify, route, serialize, stalled, today)
 
 PROD = os.getenv("APP_ENV") == "production"
 SECRET = os.getenv("SESSION_SECRET") or secrets.token_hex(32)
@@ -140,7 +141,7 @@ def health():
 
 @app.get("/api/v1/config")
 def config():
-    return {"local_demo": not PROD, "model_configured": bool(os.getenv("OPENAI_API_KEY"))}
+    return {"local_demo": not PROD, "model_configured": bool(os.getenv("OPENAI_API_KEY")), "chat": chat_config()}
 
 
 @app.get("/api/v1/auth/me")
@@ -462,6 +463,32 @@ def update_policy(data: PolicyInput, role=Depends(manager)):
         policy.weights, policy.threshold = data.weights, data.threshold
         policy.version += 1
         return {"version": policy.version}
+
+
+@app.post("/api/v1/chat")
+def chat(data: ChatRequest, role=Depends(current_role)):
+    with transaction() as db:
+        if data.lead_id:
+            leads = [accessible(db, data.lead_id, role)]
+        else:
+            leads = sorted(db.scalars(visible_statement(role)), key=lead_order)
+        people = reps_map(db)
+        records = []
+        for lead in leads[:20]:
+            rep = people.get(lead.rep_id)
+            records.append({
+                "id": lead.id, "organization": lead.data["organization"], "city": lead.data["city"],
+                "product": lead.data["product"], "purchase_intent": lead.data["intent"],
+                "score": lead.score, "score_factors": lead.factors, "priority": lead.priority,
+                "status": lead.status, "stage": lead.stage, "owner": rep.name if rep else None,
+                "promotional_email_consent": lead.data["consent"],
+                "stalled": stalled(lead),
+            })
+        context = {
+            "scope": "selected lead" if data.lead_id else "priority-ranked accessible leads",
+            "visible_count": len(leads), "included_count": len(records), "leads": records,
+        }
+    return generate_reply(data, context)
 
 
 @app.get("/api/v1/model")

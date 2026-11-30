@@ -151,3 +151,41 @@ def test_model_assisted_agent_uses_only_verified_directory(client, monkeypatch):
     assert response["fields"]["product"] == ""
     assert response["fields"]["mode"] == "Model-assisted"
     assert response["reference_url"] == "https://www.wikidata.org/wiki/Q7926782"
+
+
+
+def test_openrouter_chat_uses_accessible_context_and_keeps_key_server_side(client, monkeypatch):
+    from pharmalead import chat as provider
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "local-test-key")
+    monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
+    other = next(row for row in client.get("/api/v1/leads").json() if row["rep_id"] == 3)
+    client.post("/api/v1/auth/login", json={"role": "rep", "password": "rep-demo"})
+
+    assert client.post("/api/v1/chat", json={
+        "lead_id": other["id"], "messages": [{"role": "user", "content": "Is this lead assigned?"}],
+    }).status_code == 404
+
+    def respond(url, *, headers, json, timeout):
+        import httpx
+        assert url == provider.CHAT_URL
+        assert headers["Authorization"] == "Bearer local-test-key"
+        assert json["model"] == "openrouter/free"
+        assert other["organization"] not in json["messages"][0]["content"]
+        assert "Meridian Multispecialty" in json["messages"][0]["content"]
+        assert json["messages"][-1] == {"role": "user", "content": "What should I do next?"}
+        return httpx.Response(200, request=httpx.Request("POST", url), json={
+            "model": "demo/model",
+            "choices": [{"message": {"content": "Follow up with Meridian Multispecialty."}}],
+        })
+
+    monkeypatch.setattr(provider.httpx, "post", respond)
+    response = client.post("/api/v1/chat", json={"messages": [{"role": "user", "content": "What should I do next?"}]})
+    assert response.status_code == 200
+    assert response.json() == {"reply": "Follow up with Meridian Multispecialty.", "model": "demo/model"}
+    assert "local-test-key" not in client.get("/api/v1/config").text
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "")
+    assert client.post("/api/v1/chat", json={
+        "messages": [{"role": "user", "content": "What should I do next?"}]
+    }).status_code == 503

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowDown, ArrowRight, ArrowUpRight, Bell, BookOpen, Building2, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Compass, Database, FileUp, FlaskConical, LayoutDashboard, ListFilter, LogOut, Menu, Plus, Radio, Search, ShieldCheck, Sparkles, Target, TrendingUp, UserRound, Users, X, Zap } from 'lucide-react';
+import { Activity, Bot, ArrowDown, ArrowRight, ArrowUpRight, Bell, BookOpen, Building2, Check, ChevronDown, ChevronRight, CircleHelp, Clock3, Compass, Database, FileUp, FlaskConical, LayoutDashboard, ListFilter, LogOut, Menu, Plus, Radio, Search, ShieldCheck, Sparkles, Target, TrendingUp, UserRound, Users, X, Zap } from 'lucide-react';
+import Chatbot from './Chatbot.jsx';
 import './style.css';
 
 const sections = [
   {name:'Workspace', links:[['Overview',LayoutDashboard],['Lead inbox',ListFilter],['Opportunities',Target],['Representatives',Users]]},
-  {name:'Intelligence', links:[['Agent activity',Sparkles],['Organization directory',BookOpen]]},
+  {name:'Intelligence', links:[['Agent activity',Sparkles],['Sales chatbot',Bot],['Organization directory',BookOpen]]},
 ];
 const stages = ['New','Qualified','Engaged','Proposal','Won','Lost'];
 const money = amount => new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',notation:'compact',maximumFractionDigits:1}).format(amount || 0);
@@ -207,6 +208,7 @@ function App(){
     'Lead inbox': <LeadInbox leads={leads} open={setSelected} add={setIntake} manager={manager}/>,
     Opportunities: <Opportunities leads={leads} open={setSelected}/>,
     Representatives: <Representatives reps={reps} update={refresh} fail={fail}/>,
+    'Sales chatbot': <Chatbot leads={leads} config={config?.chat} request={request} openLead={setSelected}/>,
     'Agent activity': <AgentActivity leads={leads} model={model} open={setSelected} configured={config?.model_configured}/>,
     'Organization directory': <Directory rows={directory}/>,
   }[page];
