@@ -4,7 +4,9 @@ PharmaLead AI is a B2B sales CRM demo for the AVISHKAAR Healthcare problem state
 
 ![Sales dashboard](demo/dashboard.png)
 
-[Open the GitHub Pages preview](https://gurupadayyaodeyar.github.io/pharmalead-ai/) to try a fictional lead-routing batch. The preview runs in your browser. The full CRM and OpenRouter chatbot use the FastAPI backend described below.
+## Open on GitHub Pages
+
+[Open the PharmaLead AI workspace](https://gurupadayyaodeyar.github.io/pharmalead-ai/). Choose the manager or representative demo. In this edition your leads and changes stay in the current browser. The demo roles illustrate the product views and do not provide production authentication. The Pages build supports intake, CSV and text document import, qualification, duplicate review, assignments, pipeline stages, alerts, tasks, consent, analytics, and a sales chatbot.
 
 ## Run locally
 
@@ -35,7 +37,7 @@ Open [the local workspace](http://127.0.0.1:8000). Choose **Open manager demo** 
 
 ## Sales chatbot via OpenRouter
 
-Set OPENROUTER_API_KEY in your local .env or the deployed service's environment, then start or restart the server. OPENROUTER_MODEL defaults to openrouter/free and can be set to another OpenRouter model ID. Select **Sales chatbot** in the sidebar. Chat uses a bounded conversation history and either one accessible lead or up to 20 of the highest-ranked leads you can access. It sends the necessary structured demo details to OpenRouter and uses read-only access. Promotional drafts remain in the separate consent-gated Copilot.
+On GitHub Pages, open **Sales chatbot** and connect your own OpenRouter key. The key is used directly with OpenRouter and kept in tab memory until refresh or sign-out. For the local FastAPI edition, set OPENROUTER_API_KEY in your .env, then start or restart the server. OPENROUTER_MODEL defaults to openrouter/free and can be set to another OpenRouter model ID. Select **Sales chatbot** in the sidebar. Chat uses a bounded conversation history and either one accessible lead or up to 20 of the highest-ranked leads you can access. It sends the necessary structured demo details to OpenRouter and uses read-only access. Promotional drafts remain in the separate consent-gated Copilot.
 
 ## How it works
 
@@ -77,16 +79,11 @@ Content-Type: application/json
 
 An exact replay of an external ID returns its original lead. A different payload with the same source and ID returns 409. CSV batches also retain a replay receipt. POST /import/csv and POST /import/document accept the multipart file field. Pass preview=true to the CSV endpoint to validate and preview rows without writing leads. GET /leads/{id} returns score factors, the lead history, tasks and routing candidates where authorized.
 
-## Deploy from GitHub
+## Publish to GitHub Pages
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GURUPADAYYAODEYAR/pharmalead-ai)
+The repository's Publish GitHub Pages workflow builds the React workspace in Pages mode and deploys the static bundle on changes to the frontend or demo fixtures. GitHub Pages runs the browser workspace. Each visitor has separate browser storage. The public bundle contains fictional fixtures and no private credentials. Regenerate the fixture snapshot and fitted prediction coefficients with python -m pharmalead.export_pages when the seed or model changes.
 
-1. Open the Render deploy button for this repository and connect the GitHub integration if prompted. When using a fork, import the fork as a Render Blueprint.
-2. Enter distinct passwords of at least 12 characters for DEMO_MANAGER_PASSWORD and DEMO_REP_PASSWORD. Render generates SESSION_SECRET and provides DATABASE_URL. If you have an authorized model key, optionally add OPENAI_API_KEY in Render's environment settings. Never commit real credentials.
-3. The Blueprint creates a Docker web service and PostgreSQL in Singapore. The web service serves the React bundle and FastAPI together. CI runs the frontend build and the backend tests using SQLite and PostgreSQL. Render watches the linked branch and deploys after CI passes.
-4. Verify the service /health endpoint, judge login, new lead persistence and the deployed commit in the Render dashboard. Give judge credentials privately. Render's [free-tier demo plan](https://render.com/docs/free) can sleep when idle and its free PostgreSQL instance expires after 30 days. Paid plans are a team decision.
-
-Configuration examples are in .env.example. Keep local defaults bound to loopback. Verify local tests with python -m pytest -q. To test PostgreSQL, set TEST_DATABASE_URL to a disposable test database whose schema may be recreated.
+The local Docker and FastAPI builds remain available for shared PostgreSQL, verified server-side authentication, CRM API integrations, and server-side secret storage. Reminders in the GitHub Pages edition run while the workspace is open and catch up when it opens again.
 
 ## Attribution and event submission
 

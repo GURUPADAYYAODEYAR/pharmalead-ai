@@ -1,0 +1,1006 @@
+{
+  "generated_at": "2026-11-30T23:26:24+00:00",
+  "leads": [
+    {
+      "id": 1,
+      "organization": "Meridian Multispecialty",
+      "city": "Bengaluru",
+      "segment": "Hospital",
+      "product": "Oncology diagnostics",
+      "intent": "Demo request",
+      "source": "Conference",
+      "engagement": 4,
+      "value": 450000,
+      "consent": "Allowed",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 82,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 9.0,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "High",
+      "status": "Assigned",
+      "stage": "Proposal",
+      "owner": "Ananya Rao",
+      "rep_id": 1,
+      "duplicate_id": null,
+      "created_at": "2026-11-19T23:26:24+00:00",
+      "updated_at": "2026-11-20T23:26:24+00:00",
+      "assigned_at": "2026-11-20T23:26:24+00:00",
+      "opportunity_at": "2026-11-20T23:26:24+00:00",
+      "conversion": 0.79,
+      "stalled": true
+    },
+    {
+      "id": 2,
+      "organization": "Asterfield Diagnostics",
+      "city": "Bengaluru",
+      "segment": "Laboratory",
+      "product": "Diagnostics",
+      "intent": "Quote request",
+      "source": "Website",
+      "engagement": 4,
+      "value": 520000,
+      "consent": "Allowed",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 83,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 10.4,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "High",
+      "status": "Assigned",
+      "stage": "Engaged",
+      "owner": "Vikram Patel",
+      "rep_id": 2,
+      "duplicate_id": null,
+      "created_at": "2026-11-28T23:26:24+00:00",
+      "updated_at": "2026-11-29T23:26:24+00:00",
+      "assigned_at": "2026-11-29T23:26:24+00:00",
+      "opportunity_at": "2026-11-29T23:26:24+00:00",
+      "conversion": 0.694,
+      "stalled": false
+    },
+    {
+      "id": 3,
+      "organization": "Northcrest Heart Centre",
+      "city": "Mumbai",
+      "segment": "Hospital",
+      "product": "Cardiology",
+      "intent": "Demo request",
+      "source": "CRM",
+      "engagement": 5,
+      "value": 670000,
+      "consent": "Allowed",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 89,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 13.4,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 15.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "High",
+      "status": "Assigned",
+      "stage": "Proposal",
+      "owner": "Dr. Meera Nair",
+      "rep_id": 3,
+      "duplicate_id": null,
+      "created_at": "2026-11-27T23:26:24+00:00",
+      "updated_at": "2026-11-28T23:26:24+00:00",
+      "assigned_at": "2026-11-28T23:26:24+00:00",
+      "opportunity_at": "2026-11-28T23:26:24+00:00",
+      "conversion": 0.817,
+      "stalled": false
+    },
+    {
+      "id": 4,
+      "organization": "Silverfern Clinical Labs",
+      "city": "Bengaluru",
+      "segment": "Laboratory",
+      "product": "Diagnostics",
+      "intent": "Product inquiry",
+      "source": "Field team",
+      "engagement": 3,
+      "value": 290000,
+      "consent": "Unknown",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 67,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 5.8,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 9.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 11.0,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "Medium",
+      "status": "Assigned",
+      "stage": "Engaged",
+      "owner": "Vikram Patel",
+      "rep_id": 2,
+      "duplicate_id": null,
+      "created_at": "2026-11-26T23:26:24+00:00",
+      "updated_at": "2026-11-27T23:26:24+00:00",
+      "assigned_at": "2026-11-27T23:26:24+00:00",
+      "opportunity_at": "2026-11-27T23:26:24+00:00",
+      "conversion": 0.628,
+      "stalled": false
+    },
+    {
+      "id": 5,
+      "organization": "Riverbend Hospital",
+      "city": "Bengaluru",
+      "segment": "Hospital",
+      "product": "Oncology diagnostics",
+      "intent": "Quote request",
+      "source": "Website",
+      "engagement": 4,
+      "value": 780000,
+      "consent": "Allowed",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 88,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "High",
+      "status": "Assigned",
+      "stage": "Won",
+      "owner": "Ananya Rao",
+      "rep_id": 1,
+      "duplicate_id": null,
+      "created_at": "2026-11-23T23:26:24+00:00",
+      "updated_at": "2026-11-24T23:26:24+00:00",
+      "assigned_at": "2026-11-24T23:26:24+00:00",
+      "opportunity_at": "2026-11-24T23:26:24+00:00",
+      "conversion": 1,
+      "stalled": false
+    },
+    {
+      "id": 6,
+      "organization": "Oakline Health Network",
+      "city": "Mumbai",
+      "segment": "Hospital",
+      "product": "Cardiology",
+      "intent": "Product inquiry",
+      "source": "Conference",
+      "engagement": 2,
+      "value": 240000,
+      "consent": "Withdrawn",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 63,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 4.8,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 6.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 11.0,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "Medium",
+      "status": "Assigned",
+      "stage": "Lost",
+      "owner": "Dr. Meera Nair",
+      "rep_id": 3,
+      "duplicate_id": null,
+      "created_at": "2026-11-17T23:26:24+00:00",
+      "updated_at": "2026-11-18T23:26:24+00:00",
+      "assigned_at": "2026-11-18T23:26:24+00:00",
+      "opportunity_at": "2026-11-18T23:26:24+00:00",
+      "conversion": 0,
+      "stalled": false
+    },
+    {
+      "id": 7,
+      "organization": "Juniper Health Partners",
+      "city": "Mysuru",
+      "segment": "Distributor",
+      "product": "Vaccines",
+      "intent": "Partnership",
+      "source": "Partner",
+      "engagement": 4,
+      "value": 590000,
+      "consent": "Unknown",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 71,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 11.8,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 16.0,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 0.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "Medium",
+      "status": "Unassigned",
+      "stage": "New",
+      "owner": null,
+      "rep_id": null,
+      "duplicate_id": null,
+      "created_at": "2026-11-25T23:26:24+00:00",
+      "updated_at": "2026-11-26T23:26:24+00:00",
+      "assigned_at": null,
+      "opportunity_at": null,
+      "conversion": 0.406,
+      "stalled": false
+    },
+    {
+      "id": 8,
+      "organization": "Arcadia Specialist Clinic",
+      "city": "Bengaluru",
+      "segment": "Clinic",
+      "product": "Diagnostics",
+      "intent": "Newsletter",
+      "source": "Webinar",
+      "engagement": 1,
+      "value": 25000,
+      "consent": "Unknown",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 46,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 9.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 0.5,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 3.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 4.0,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "Low",
+      "status": "Nurture",
+      "stage": "New",
+      "owner": null,
+      "rep_id": null,
+      "duplicate_id": null,
+      "created_at": "2026-11-24T23:26:24+00:00",
+      "updated_at": "2026-11-25T23:26:24+00:00",
+      "assigned_at": null,
+      "opportunity_at": null,
+      "conversion": 0.278,
+      "stalled": false
+    },
+    {
+      "id": 9,
+      "organization": "Kestrel Care Hospital",
+      "city": "Bengaluru",
+      "segment": "Hospital",
+      "product": "Oncology diagnostics",
+      "intent": "Quote request",
+      "source": "Campaign",
+      "engagement": 5,
+      "value": 670000,
+      "consent": "Allowed",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 89,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 12.0,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 13.4,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 15.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 20,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "High",
+      "status": "Assigned",
+      "stage": "Qualified",
+      "owner": "Ananya Rao",
+      "rep_id": 1,
+      "duplicate_id": null,
+      "created_at": "2026-11-28T23:26:24+00:00",
+      "updated_at": "2026-11-29T23:26:24+00:00",
+      "assigned_at": "2026-11-29T23:26:24+00:00",
+      "opportunity_at": "2026-11-29T23:26:24+00:00",
+      "conversion": 0.613,
+      "stalled": false
+    },
+    {
+      "id": 10,
+      "organization": "Harborview Research",
+      "city": "Mumbai",
+      "segment": "Research institution",
+      "product": "General portfolio",
+      "intent": "Newsletter",
+      "source": "Digital",
+      "engagement": 2,
+      "value": 40000,
+      "consent": "Unknown",
+      "notes": "Fictional demonstration record.",
+      "prior_relationship": true,
+      "external_id": "",
+      "score": 50,
+      "factors": [
+        {
+          "label": "Organization fit",
+          "points": 10.5,
+          "max": 15
+        },
+        {
+          "label": "Product fit",
+          "points": 15,
+          "max": 15
+        },
+        {
+          "label": "Business potential",
+          "points": 0.8,
+          "max": 15
+        },
+        {
+          "label": "Engagement",
+          "points": 6.0,
+          "max": 15
+        },
+        {
+          "label": "Purchase intent",
+          "points": 4.0,
+          "max": 20
+        },
+        {
+          "label": "Territory",
+          "points": 10.0,
+          "max": 10
+        },
+        {
+          "label": "Prior relationship",
+          "points": 4.0,
+          "max": 10
+        }
+      ],
+      "priority": "Medium",
+      "status": "Nurture",
+      "stage": "New",
+      "owner": null,
+      "rep_id": null,
+      "duplicate_id": null,
+      "created_at": "2026-11-27T23:26:24+00:00",
+      "updated_at": "2026-11-28T23:26:24+00:00",
+      "assigned_at": null,
+      "opportunity_at": null,
+      "conversion": 0.305,
+      "stalled": false
+    }
+  ],
+  "reps": [
+    {
+      "id": 1,
+      "name": "Ananya Rao",
+      "city": "Bengaluru",
+      "specialty": "Oncology diagnostics",
+      "segment": "Hospital",
+      "capacity": 4,
+      "available": true,
+      "performance": 0.92
+    },
+    {
+      "id": 2,
+      "name": "Vikram Patel",
+      "city": "Bengaluru",
+      "specialty": "Diagnostics",
+      "segment": "Laboratory",
+      "capacity": 4,
+      "available": true,
+      "performance": 0.82
+    },
+    {
+      "id": 3,
+      "name": "Dr. Meera Nair",
+      "city": "Mumbai",
+      "specialty": "Cardiology",
+      "segment": "Hospital",
+      "capacity": 3,
+      "available": true,
+      "performance": 0.88
+    },
+    {
+      "id": 4,
+      "name": "Riya Sharma",
+      "city": "Bengaluru",
+      "specialty": "Oncology diagnostics",
+      "segment": "Hospital",
+      "capacity": 5,
+      "available": false,
+      "performance": 0.99
+    }
+  ],
+  "alerts": [
+    {
+      "id": 1,
+      "lead_id": 1,
+      "message": "Meridian Multispecialty assigned to Ananya Rao",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:1"
+    },
+    {
+      "id": 2,
+      "lead_id": 2,
+      "message": "Asterfield Diagnostics assigned to Vikram Patel",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:2"
+    },
+    {
+      "id": 3,
+      "lead_id": 3,
+      "message": "Northcrest Heart Centre assigned to Dr. Meera Nair",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:3"
+    },
+    {
+      "id": 4,
+      "lead_id": 4,
+      "message": "Silverfern Clinical Labs assigned to Vikram Patel",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:2"
+    },
+    {
+      "id": 5,
+      "lead_id": 5,
+      "message": "Riverbend Hospital assigned to Ananya Rao",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:1"
+    },
+    {
+      "id": 6,
+      "lead_id": 6,
+      "message": "Oakline Health Network assigned to Dr. Meera Nair",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:3"
+    },
+    {
+      "id": 7,
+      "lead_id": 9,
+      "message": "Kestrel Care Hospital assigned to Ananya Rao",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "assigned",
+      "key": "assigned:1"
+    },
+    {
+      "id": 8,
+      "lead_id": 1,
+      "message": "Overdue: Schedule product discussion · Meridian Multispecialty",
+      "time": "2026-11-30T23:26:24+00:00",
+      "read": false,
+      "type": "overdue",
+      "key": "overdue:1"
+    }
+  ],
+  "events": [
+    {
+      "lead_id": 7,
+      "kind": "Waiting",
+      "actor": "Lead agent",
+      "detail": "No available representative with matching territory and capacity.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 10,
+      "kind": "Scored",
+      "actor": "Lead agent",
+      "detail": "50/100 · Medium priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 10,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Digital · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 9,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Ananya Rao · 86/100 match. Oncology diagnostics, Bengaluru, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 9,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "89/100 · High priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 9,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Campaign · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 8,
+      "kind": "Scored",
+      "actor": "Lead agent",
+      "detail": "46/100 · Low priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 8,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Webinar · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 7,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "71/100 · Medium priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 7,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Partner · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 6,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Dr. Meera Nair · 84/100 match. Cardiology, Mumbai, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 6,
+      "kind": "Scored",
+      "actor": "Lead agent",
+      "detail": "63/100 · Medium priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 6,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Conference · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 5,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Ananya Rao · 86/100 match. Oncology diagnostics, Bengaluru, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 5,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "88/100 · High priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 5,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Website · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 4,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Vikram Patel · 85/100 match. Diagnostics, Bengaluru, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 4,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "67/100 · Medium priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 4,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Field team · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 3,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Dr. Meera Nair · 89/100 match. Cardiology, Mumbai, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 3,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "89/100 · High priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 3,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via CRM · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 2,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Vikram Patel · 89/100 match. Diagnostics, Bengaluru, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 2,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "83/100 · High priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 2,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Website · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 1,
+      "kind": "Assigned",
+      "actor": "Lead agent",
+      "detail": "Ananya Rao · 90/100 match. Oncology diagnostics, Bengaluru, capacity available.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 1,
+      "kind": "Qualified",
+      "actor": "Lead agent",
+      "detail": "82/100 · High priority · qualification rules v1.",
+      "time": "2026-11-30T23:26:24+00:00"
+    },
+    {
+      "lead_id": 1,
+      "kind": "Captured",
+      "actor": "Lead agent",
+      "detail": "Captured via Conference · Demo seed.",
+      "time": "2026-11-30T23:26:24+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "lead_id": 1,
+      "title": "Schedule product discussion",
+      "due": "2026-11-28",
+      "done": false
+    }
+  ],
+  "policy": {
+    "weights": {
+      "Organization fit": 15,
+      "Product fit": 15,
+      "Business potential": 15,
+      "Engagement": 15,
+      "Purchase intent": 20,
+      "Territory": 10,
+      "Prior relationship": 10
+    },
+    "threshold": 65,
+    "version": 1
+  },
+  "prediction": {
+    "coefficients": [
+      1.3628301167875818,
+      0.5183151620648567,
+      0.38395998031414164
+    ],
+    "intercept": -1.6571137369386213,
+    "metrics": {
+      "training_rows": 637,
+      "holdout_rows": 213,
+      "holdout_positive_rate": 0.502,
+      "roc_auc": 0.741,
+      "brier": 0.208
+    }
+  }
+}

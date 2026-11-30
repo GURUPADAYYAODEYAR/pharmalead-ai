@@ -1,5 +1,5 @@
 organization,city,segment,product,intent,source,engagement,value,consent,notes,prior_relationship
-Blueoak Clinic,Bengaluru,Clinic,Diagnostics,Newsletter,Webinar,1,15000,Unknown,Fictional webinar signup
+Blueoak Clinic,Bengaluru,Clinic,Diagnostics,Newsletter,Webinar,1,15000,Unknown,Fictional webinar signup,
 Ambergate Hospital,Bengaluru,Hospital,Oncology diagnostics,Demo request,Conference,4,450000,Allowed,Fictional procurement team asked for a product demonstration,true
-Ambergate Hospital,Bengaluru,Hospital,Oncology diagnostics,Demo request,CRM,3,450000,Unknown,Fictional repeat inquiry from the same hospital
-Stonemill Labs,Mysuru,Laboratory,Diagnostics,Quote request,Website,4,550000,Withdrawn,Fictional quotation request outside covered territory
+Ambergate Hospital,Bengaluru,Hospital,Oncology diagnostics,Demo request,CRM,3,450000,Unknown,Fictional repeat inquiry from the same hospital,
+Stonemill Labs,Mysuru,Laboratory,Diagnostics,Quote request,Website,4,550000,Withdrawn,Fictional quotation request outside covered territory,
