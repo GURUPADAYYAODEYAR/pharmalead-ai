@@ -192,7 +192,7 @@ def intake(data: Intake, role=Depends(manager)):
     row = data.model_dump()
     if row["consent"] not in CONSENTS:
         raise HTTPException(422, "Select a valid consent state.")
-    enriched = interpret(row["notes"]) if row["notes"] and (
+    enriched = interpret(row["notes"], DIRECTORY) if row["notes"] and (
         not row["city"] or not row["product"] or row["intent"] == "Unknown" or row["segment"] == "Other"
     ) else {"mode": "Structured intake"}
     for field, empty in (("city", ""), ("product", ""), ("segment", "Other"), ("intent", "Unknown")):
@@ -214,7 +214,7 @@ async def bounded(file, limit):
 
 
 @app.post("/api/v1/import/csv")
-async def import_csv(file: UploadFile = File(...), role=Depends(manager)):
+async def import_csv(file: UploadFile = File(...), preview: bool = False, role=Depends(manager)):
     if not (file.filename or "").lower().endswith(".csv"):
         raise HTTPException(422, "Upload a CSV file.")
     content = await bounded(file, 200_000)
@@ -239,6 +239,13 @@ async def import_csv(file: UploadFile = File(...), role=Depends(manager)):
                 errors.append({"row": number, "message": message})
     except (UnicodeDecodeError, csv.Error) as error:
         raise HTTPException(422, "The file must be valid UTF-8 CSV.") from error
+    if preview:
+        return {
+            "count": len(rows), "errors": errors,
+            "sample": [{field: row[field] for field in ("organization", "city", "product", "intent")}
+                       for row in rows[:5]],
+        }
+
     def commit():
         with transaction(write=True) as db:
             receipt = db.get(ImportReceipt, f"csv:{digest}")
@@ -272,8 +279,9 @@ async def import_document(file: UploadFile = File(...), role=Depends(manager)):
         raise HTTPException(422, "The document could not be read.") from error
     if not text.strip():
         raise HTTPException(422, "No readable text was found. Use a text PDF or enter the details manually.")
-    extraction = await asyncio.to_thread(interpret, text)
-    return {"fields": extraction, "excerpt": text.strip()[:750]}
+    extraction = await asyncio.to_thread(interpret, text, DIRECTORY)
+    return {"fields": {key: value for key, value in extraction.items() if key != "reference_url"},
+            "reference_url": extraction["reference_url"], "excerpt": text.strip()[:750]}
 
 
 @app.get("/api/v1/directory")

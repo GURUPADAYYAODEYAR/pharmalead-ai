@@ -33,6 +33,11 @@ def intake(client, organization, **fields):
 
 
 def test_rank_route_and_review(client):
+    before = len(client.get("/api/v1/leads").json())
+    with Path("demo/lead-batch.csv").open("rb") as file:
+        preview = client.post("/api/v1/import/csv?preview=true", files={"file": ("lead-batch.csv", file)}).json()
+    assert preview["count"] == 4
+    assert len(client.get("/api/v1/leads").json()) == before
     with Path("demo/lead-batch.csv").open("rb") as file:
         assert client.post("/api/v1/import/csv", files={"file": ("lead-batch.csv", file)}).json()["count"] == 4
     rows = client.get("/api/v1/leads").json()
@@ -108,3 +113,41 @@ def test_document_extraction_and_public_reference(client):
     policy = client.get("/api/v1/policy").json()
     assert client.post("/api/v1/policy", json={"weights": policy["weights"], "threshold": 99}).json()["version"] == 2
     assert intake(client, "Aspenfield Community Hospital").json()["status"] == "Nurture"
+
+def test_model_assisted_agent_uses_only_verified_directory(client, monkeypatch):
+    import json
+    from pharmalead import intelligence
+
+    calls = []
+    def provider(url, *, headers, json, timeout):
+        calls.append(json)
+        if len(calls) == 1:
+            name = "lookup_organization"
+            arguments = '{"name":"Victoria Hospital"}'
+        else:
+            name = "submit_findings"
+            arguments = ('{"organization":"Victoria Hospital","city":"Bengaluru",'
+                         '"segment":"Hospital","product":"Vaccines","intent":"Demo request"}')
+
+        class Response:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {"choices": [{"message": {"tool_calls": [
+                    {"id": "call-ref", "type": "function", "function": {"name": name, "arguments": arguments}}
+                ]}}]}
+
+        return Response()
+
+    monkeypatch.setenv("OPENAI_API_KEY", "unit-test-only")
+    monkeypatch.setattr(intelligence.httpx, "post", provider)
+    response = client.post("/api/v1/import/document", files={
+        "file": ("test-reference.txt", "Organization: Victoria Hospital\nDemo request.")
+    }).json()
+    assert len(calls) == 2
+    assert json.loads(calls[1]["messages"][-1]["content"])["city"] == "Bengaluru"
+    assert response["fields"]["city"] == "Bengaluru"
+    assert response["fields"]["product"] == ""
+    assert response["fields"]["mode"] == "Model-assisted"
+    assert response["reference_url"] == "https://www.wikidata.org/wiki/Q7926782"
