@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore PharmaLead AI, an explainable pharmaceutical sales lead qualification and assignment workspace.">
+  <title>PharmaLead AI · Project demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="./" aria-label="PharmaLead AI home"><span class="brand-mark" aria-hidden="true">✦</span><strong>PharmaLead <span>AI</span></strong></a>
+      <nav aria-label="Main navigation"><a href="#try">Try routing</a><a href="https://github.com/GURUPADAYYAODEYAR/pharmalead-ai">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">AVISHKAAR · HEALTHCARE</p>
+        <h1>From new inquiry to the right sales rep.</h1>
+        <p>PharmaLead AI qualifies pharmaceutical sales leads, surfaces the strongest opportunities, and explains who should own the next follow-up.</p>
+        <div class="actions"><a class="button primary" href="#try">Try sample routing</a><a class="button outline" href="https://github.com/GURUPADAYYAODEYAR/pharmalead-ai#run-locally">Run the full app</a></div>
+      </div>
+      <figure class="app-frame"><div aria-hidden="true"><span></span><span></span><span></span></div><img src="./assets/dashboard.png" width="1440" height="960" alt="PharmaLead AI manager dashboard showing prioritized leads, expected pipeline, and opportunities by stage"></figure>
+    </section>
+    <section class="card simulator" id="try" aria-labelledby="try-title">
+      <div class="section-head"><div><h2 id="try-title">Try the routing workflow</h2><p>Run a fictional batch to see how priority, duplicate review, and representative availability affect assignment.</p></div><button class="button primary" id="route" type="button">Run sample batch</button></div>
+      <label class="switch"><input type="checkbox" id="available" checked> Oncology rep available in Bengaluru</label>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Organization</th><th scope="col">Score</th><th scope="col">Priority</th><th scope="col">Outcome</th></tr></thead><tbody id="leads">
+        <tr><td>Blueoak Clinic</td><td>—</td><td>—</td><td>Awaiting qualification</td></tr>
+        <tr><td>Ambergate Hospital</td><td>—</td><td>—</td><td>Awaiting qualification</td></tr>
+        <tr><td>Ambergate Hospital · repeat</td><td>—</td><td>—</td><td>Awaiting qualification</td></tr>
+        <tr><td>Stonemill Labs</td><td>—</td><td>—</td><td>Awaiting qualification</td></tr>
+      </tbody></table></div>
+      <p id="result" class="result" role="status">Sample runs are evaluated in your browser.</p>
+    </section>
+    <section class="details" aria-label="Full workspace">
+      <article class="card feature"><h2>Understand every decision</h2><p>In the full CRM, open a lead for its score factors, candidate representatives, and agent activity.</p><a href="./assets/lead-decision.png">View the lead decision screen</a></article>
+      <article class="card feature"><h2>Ask the sales chatbot</h2><p>The full app uses OpenRouter to answer questions about accessible leads and follow-up priorities. Its server and credentials are configured separately.</p><a href="https://github.com/GURUPADAYYAODEYAR/pharmalead-ai#sales-chatbot-via-openrouter">View chatbot setup</a></article>
+    </section>
+  </main>
+  <footer class="wrap">PharmaLead AI · Fictional sales demo. This tool is not a substitute for clinical advice.</footer>
+</body>
+</html>

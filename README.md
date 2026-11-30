@@ -4,6 +4,8 @@ PharmaLead AI is a B2B sales CRM demo for the AVISHKAAR Healthcare problem state
 
 ![Sales dashboard](demo/dashboard.png)
 
+[Open the GitHub Pages preview](https://gurupadayyaodeyar.github.io/pharmalead-ai/) to try a fictional lead-routing batch. The preview runs in your browser. The full CRM and OpenRouter chatbot use the FastAPI backend described below.
+
 ## Run locally
 
 Requires Node.js 22+ and Python 3.12+. From the repository root:
