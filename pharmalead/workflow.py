@@ -1,4 +1,6 @@
+from collections import Counter
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from difflib import SequenceMatcher
 from pathlib import Path
 import json
@@ -6,7 +8,7 @@ import json
 from sqlalchemy import func, select
 
 from .intelligence import DEFAULT_WEIGHTS, STAGES, conversion, normalize, score
-from .store import Alert, Base, Event, Lead, Policy, Rep, RoutingLock, Task, engine, now, transaction
+from .store import Alert, Base, Event, Lead, Policy, Rep, RepTerritory, RoutingLock, Task, engine, now, transaction
 
 ROOT = Path(__file__).resolve().parent.parent
 DIRECTORY = json.loads((ROOT / "demo/organizations.json").read_text(encoding="utf-8-sig"))
@@ -40,15 +42,42 @@ def lead_order(lead):
     return PRIORITY[lead.priority], -lead.score, lead.created_at, lead.id
 
 
+def rep_workloads(db):
+    counts = db.execute(select(Lead.rep_id, func.count(Lead.id)).where(
+        Lead.rep_id.is_not(None), Lead.stage.notin_(TERMINAL), Lead.status != "Merged"
+    ).group_by(Lead.rep_id))
+    return dict(counts.all())
+
+
+def territory_map(db):
+    return {entry.rep_id: entry.cities for entry in db.scalars(select(RepTerritory))}
+
+
+def routing_reps(db):
+    territories = territory_map(db)
+    return [SimpleNamespace(
+        id=rep.id, name=rep.name, city=rep.city, specialty=rep.specialty, segment=rep.segment,
+        available=rep.available, capacity=rep.capacity, performance=rep.performance,
+        coverage_cities=territories.get(rep.id, []),
+    ) for rep in db.scalars(select(Rep))]
+
+
+def covered_cities(rep):
+    return {normalize(city) for city in (rep.city, *rep.coverage_cities)}
+
+
 def candidate_reps(db, lead):
+    return rank_reps(lead, routing_reps(db), rep_workloads(db))
+
+
+def rank_reps(lead, reps, loads):
     result = []
     city = normalize(lead.data["city"])
-    for rep in db.scalars(select(Rep)):
-        load = db.scalar(select(func.count(Lead.id)).where(
-            Lead.rep_id == rep.id, Lead.stage.notin_(TERMINAL), Lead.status != "Merged"
-        ))
+    for rep in reps:
+        load = loads.get(rep.id, 0)
         reason = None
-        if normalize(rep.city) != city:
+        local = normalize(rep.city) == city
+        if city not in covered_cities(rep):
             reason = "Different territory"
         elif not rep.available:
             reason = "Unavailable"
@@ -59,11 +88,13 @@ def candidate_reps(db, lead):
         expertise = 25 if product == specialty else 16 if product and specialty in product else 3
         segment = 15 if rep.segment == lead.data["segment"] else 5
         availability = round(15 * (1 - min(load / max(rep.capacity, 1), 1)))
-        relationship = 10 if lead.data["prior_relationship"] and lead.rep_id == rep.id else 0
-        points = 25 + expertise + segment + availability + relationship + round(rep.performance * 5) + 5
+        established_rep = lead.data.get("relationship_rep_id") or (lead.rep_id if lead.data["prior_relationship"] else None)
+        relationship = 10 if established_rep == rep.id else 0
+        points = (25 if local else 17) + expertise + segment + availability + relationship + round(rep.performance * 5) + 5
         result.append({"id": rep.id, "name": rep.name, "city": rep.city, "specialty": rep.specialty,
                        "load": load, "capacity": rep.capacity, "available": rep.available,
                        "eligible": reason is None, "reason": reason,
+                       "territory_fit": "Home city" if local else "Additional coverage",
                        "match": points if reason is None else None})
     return sorted(result, key=lambda rep: (not rep["eligible"], -(rep["match"] or 0), rep["load"], rep["id"]))
 
@@ -77,15 +108,115 @@ def assign(db, lead, rep, actor="Lead agent", reason=""):
     alert(db, lead, f'assigned:{rep["id"]}', f'{lead.data["organization"]} assigned to {rep["name"]}')
 
 
+def plan_assignments(queue, reps, loads, *, require_product_fit=False):
+    remaining_loads = loads.copy()
+    for lead in sorted(queue, key=lead_order):
+        candidates = rank_reps(lead, reps, remaining_loads)
+        product = normalize(lead.data["product"])
+        candidate = next((rep for rep in candidates if rep["eligible"] and (
+            not (require_product_fit or lead.data.get("leave_product_fit")) or normalize(rep["specialty"]) in product
+        )), None)
+        if candidate and candidate["id"] != lead.rep_id:
+            if lead.rep_id is not None:
+                remaining_loads[lead.rep_id] = max(0, remaining_loads.get(lead.rep_id, 0) - 1)
+            remaining_loads[candidate["id"]] = remaining_loads.get(candidate["id"], 0) + 1
+        yield lead, candidate, candidates
+
+
 def route(db):
     queue = db.scalars(select(Lead).where(Lead.status.in_(("Ready", "Unassigned")))).all()
-    for lead in sorted(queue, key=lead_order):
-        candidate = next((rep for rep in candidate_reps(db, lead) if rep["eligible"]), None)
+    reps = routing_reps(db)
+    for lead, candidate, _ in plan_assignments(queue, reps, rep_workloads(db)):
         if candidate:
             assign(db, lead, candidate)
         elif lead.status == "Ready":
             lead.status = "Unassigned"
             event(db, lead, "Waiting", "No available representative with matching territory and capacity.")
+
+
+def preview_coverage(db, rep, *, available, capacity, include_assigned):
+    reps = routing_reps(db)
+    names = {item.id: item.name for item in reps}
+    workspace = list(db.scalars(select(Lead).where(
+        Lead.stage.notin_(TERMINAL), Lead.status != "Merged"
+    )))
+    active = sorted((lead for lead in workspace if lead.rep_id == rep.id), key=lead_order)
+    excess = (len(active) if not available else max(0, len(active) - capacity)) if include_assigned else 0
+    released = {lead.id for lead in active[len(active) - excess:]}
+    loads = Counter(lead.rep_id for lead in workspace if lead.rep_id is not None)
+    if released:
+        loads[rep.id] -= len(released)
+
+    details = next(item for item in reps if item.id == rep.id)
+    scenario = SimpleNamespace(**{**vars(details), "available": available, "capacity": capacity})
+    reps = [scenario if item.id == rep.id else item for item in reps]
+    queue = []
+    originals = {}
+    for lead in workspace:
+        if lead.id in released:
+            queue.append(SimpleNamespace(id=lead.id, data=lead.data, rep_id=None, priority=lead.priority,
+                                         score=lead.score, created_at=lead.created_at))
+        elif lead.status in ("Ready", "Unassigned"):
+            queue.append(lead)
+        originals[lead.id] = lead
+
+    rows = []
+    for lead, candidate, candidates in plan_assignments(queue, reps, loads):
+        original = originals[lead.id]
+        if candidate:
+            reason = f'{candidate["match"]}/100 match · {candidate["territory_fit"]} · {candidate["specialty"]}'
+        else:
+            local_reasons = {item["reason"] for item in candidates if item["reason"] != "Different territory"}
+            reason = " / ".join(sorted(local_reasons)) if local_reasons else "No rep covers this territory"
+        rows.append({
+            "id": lead.id, "organization": lead.data["organization"], "city": lead.data["city"],
+            "priority": lead.priority, "score": lead.score, "value": lead.data["value"],
+            "before": names.get(original.rep_id), "after": candidate["name"] if candidate else None, "reason": reason,
+        })
+    return {"representative": rep.name, "released": len(released), "rows": rows}
+
+
+def run_leave_challenge(db, leaving):
+    leave_names = {rep.id: rep.name for rep in leaving}
+    for rep in leaving:
+        rep.available = False
+
+    affected = list(db.scalars(select(Lead).where(
+        Lead.rep_id.in_(list(leave_names)), Lead.stage.notin_(TERMINAL), Lead.status != "Merged"
+    )))
+    previous = {lead.id: leave_names[lead.rep_id] for lead in affected}
+    for lead in affected:
+        lead.rep_id, lead.status = None, "Unassigned"
+        lead.updated_at = now()
+        event(db, lead, "Coverage released", f'{previous[lead.id]} went on leave.', "Manager")
+    queue = list(db.scalars(select(Lead).where(
+        Lead.priority == "High", Lead.status.in_(("Ready", "Unassigned")), Lead.stage.notin_(TERMINAL)
+    )))
+    rows = []
+    reps = routing_reps(db)
+    for lead, candidate, candidates in plan_assignments(queue, reps, rep_workloads(db), require_product_fit=True):
+        if candidate:
+            reason = f'{candidate["territory_fit"]} · {candidate["specialty"]} · {candidate["match"]}/100 match'
+            assign(db, lead, candidate, reason=f"Leave coverage. {reason}.")
+        else:
+            lead.status = "Unassigned"
+            lead.data = {**lead.data, "leave_product_fit": True}
+            territory = [rep for rep in candidates if rep["reason"] != "Different territory"]
+            product = normalize(lead.data["product"])
+            suitable = [rep for rep in territory if normalize(rep["specialty"]) in product]
+            blockers = sorted({rep["reason"] for rep in suitable if rep["reason"]})
+            reason = (" / ".join(blockers) if suitable else
+                      "No product-matched rep in this territory" if territory else "No rep covers this territory")
+            event(db, lead, "Coverage pending", reason)
+        rows.append({
+            "id": lead.id, "organization": lead.data["organization"], "score": lead.score, "city": lead.data["city"],
+            "before": previous.get(lead.id), "after": candidate["name"] if candidate else None,
+            "rep_id": candidate["id"] if candidate else None, "reason": reason,
+        })
+    return {
+        "on_leave": [rep.name for rep in leaving], "rows": rows,
+        "other_released": sum(lead.priority != "High" for lead in affected),
+    }
 
 
 def existing_duplicate(db, data, identity, exclude=0):
@@ -105,12 +236,27 @@ def existing_duplicate(db, data, identity, exclude=0):
     return None
 
 
+def missing_qualification_fields(data):
+    return [
+        field for field, missing in (
+            ("city", not data["city"]),
+            ("product", not data["product"]),
+            ("intent", not data["intent"] or data["intent"] == "Unknown"),
+        ) if missing
+    ]
+
+
+def refresh_score(db, lead):
+    policy = db.get(Policy, 1)
+    territory = any(normalize(lead.data["city"]) in covered_cities(rep) for rep in routing_reps(db))
+    lead.score, lead.factors, lead.priority = score(lead.data, territory, policy.weights)
+    return policy
+
+
 def qualify(db, lead, explicit_keep=False):
     data = lead.data
-    policy = db.get(Policy, 1)
-    territory = bool(db.scalar(select(Rep.id).where(func.lower(Rep.city) == data["city"].lower()).limit(1)))
-    lead.score, lead.factors, lead.priority = score(data, territory, policy.weights)
-    missing = not data["city"] or not data["product"] or data["intent"] == "Unknown"
+    policy = refresh_score(db, lead)
+    missing = missing_qualification_fields(data)
     other = None if explicit_keep else existing_duplicate(db, data, lead.identity, lead.id)
     lead.duplicate_id = other.id if other else None
     if other:
@@ -136,7 +282,7 @@ def create_lead(db, data, mode="Form / CSV"):
 
 def capture_batch(db, rows, mode):
     weights = db.get(Policy, 1).weights
-    rep_cities = {normalize(rep.city) for rep in db.scalars(select(Rep))}
+    rep_cities = {city for rep in routing_reps(db) for city in covered_cities(rep)}
     ordered = sorted(enumerate(rows), key=lambda row: -score(row[1], normalize(row[1]["city"]) in rep_cities, weights)[0])
     result = {}
     for index, intake in ordered:
@@ -173,14 +319,26 @@ def followups(db):
         alert(db, lead, f"{prefix}:{task.id}", f'{prefix.title()}: {task.title} · {lead.data["organization"]}')
 
 
-def serialize(lead, reps):
+def serialize(lead, reps, overdue_ids=()):
     rep = reps.get(lead.rep_id)
+    estimate = conversion(lead)
+    inactive = stalled(lead)
+    reasons = []
+    if lead.stage not in TERMINAL:
+        if inactive:
+            reasons.append("No recent opportunity activity")
+        if lead.id in overdue_ids:
+            reasons.append("Overdue follow-up")
+        if lead.opportunity_at and estimate < .45:
+            reasons.append("Low estimated conversion")
+        if lead.status in ("Ready", "Unassigned") and lead.priority == "High":
+            reasons.append("High-priority lead awaiting assignment")
     return {"id": lead.id, **lead.data, "score": lead.score, "factors": lead.factors,
             "priority": lead.priority, "status": lead.status, "stage": lead.stage,
             "owner": rep.name if rep else None, "rep_id": lead.rep_id, "duplicate_id": lead.duplicate_id,
             "created_at": lead.created_at, "updated_at": lead.updated_at,
             "assigned_at": lead.assigned_at, "opportunity_at": lead.opportunity_at,
-            "conversion": conversion(lead), "stalled": stalled(lead)}
+            "conversion": estimate, "stalled": inactive, "risk_reasons": reasons}
 
 
 def seed(db):
@@ -235,3 +393,6 @@ def initialize():
             db.add(Policy(id=1, weights=DEFAULT_WEIGHTS, threshold=65, version=1))
     with transaction(write=True) as db:
         seed(db)
+        if not db.get(Rep, 5):
+            db.add(Rep(id=5, name="Nina D'Souza", city="Mumbai", specialty="Cardiology", segment="Hospital",
+                       capacity=3, available=True, performance=.84))

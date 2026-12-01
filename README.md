@@ -29,15 +29,45 @@ Open [the local workspace](http://127.0.0.1:8000). Choose **Open manager demo** 
 1. Open **Lead inbox → Import leads** and download and import the sample CSV. Four fictional inquiries are evaluated, including a duplicate.
 2. Open the assigned **Ambergate Hospital** lead. Inspect qualification factors, why Ananya Rao is eligible, and the agent timeline. **Stonemill Labs** shows the unassigned case.
 3. Open the second Ambergate row. Merge it into the canonical record from the duplicate review. The more restrictive consent is preserved.
-4. Open the original record's **Follow-up** tab. Advance the opportunity and add a due task. Open the notification bell to see agent assignment and overdue alerts.
+4. For a lead with missing qualification details, open **Decision**, complete the city, product and purchase intent, and choose **Save and rerun qualification**. The same lead is scored, checked for duplicates, and routed again. Open the original record's **Follow-up** tab. Advance the opportunity and add a due task. Open the notification bell to see agent assignment and overdue alerts.
 5. Set promotional email consent to **Withdrawn** and try to generate a promotional draft in **Copilot**. The server blocks the draft.
 6. Inspect **Opportunities**, **Agent activity**, representative capacity, and the public organization directory. Sign out and open the rep demo to see how the visible queue changes.
 
 [Lead decision screenshot](demo/lead-decision.png) · [Mobile screenshot](demo/mobile.png)
 
+## MVP deliverables
+
+| Deliverable | Where to demonstrate it |
+|---|---|
+| Lead capture | New lead, CSV preview and import, and authenticated intake API for external sources |
+| Lead enrichment | Document and business card import, organization profile, department, specialty and business requirement |
+| Qualification | Score breakdown, configurable weights, priority queue and interaction-driven rescoring |
+| Assignment | Automatic routing, candidate reasons, Coverage Simulator and the two-rep Leave Challenge |
+| Opportunity management | Opportunity stages, interaction history, consent, and follow-up task controls |
+| GenAI sales assistant | Sales Chatbot and the lead Copilot with summaries, briefs and Next Best Action |
+| Analytics | Management analytics with territory, source and rep performance plus attention signals |
+| Notifications | In-app assignment, due and overdue reminders |
+| Working prototype | Fictional sample CSV, sample card and judge walkthrough |
+| Technical documentation | This README, configuration examples and FastAPI OpenAPI docs |
+| Public source | Public repository with frontend, backend, fixtures, model and deployment workflow |
+
+Under **Representatives**, managers can add city coverage to a rep's primary territory. Home-city matches receive a higher territory score. Additional coverage gives the routing agent eligible backup candidates when a city’s local representatives are unavailable or at capacity.
+
+The dashboard distinguishes win rate from lead-to-opportunity conversion. On a lead, **Interactions** updates the engagement signal, and **Copilot → Next best action** suggests a channel and due date. External channels can send records through the authenticated intake API. On FastAPI, set LEAD_INGESTION_TOKEN and submit the same lead payload to POST /api/v1/intake/webhook with an Authorization Bearer header, a source, and an external_id. Identical replays reuse the lead. Keep the token server-side in the source integration. The demo uses sample data for those sources and does not provision live CRM or marketing accounts.
+
+## Mystery challenge
+
+Open **Intelligence → Leave challenge** as manager. The sample defaults are Ananya Rao and Dr. Meera Nair. Choose two available representatives and click **Mark on leave and route**. The agent handles both absences together, releases their open leads, then matches high-priority leads by territory, product and available capacity. Leads without a suitable backup stay unassigned with a reason.
+
+Use the **Demo view** selector in the header to switch between the manager and individual representative demos. The challenge results also link to the receiving rep’s demo, where their assigned leads and notifications are visible.
+
+## Coverage simulator
+
+In the manager workspace, open **Intelligence → Coverage simulator**. Change a rep’s availability or capacity and run the preview to see proposed owners, eligibility reasons, and the value of leads that would lose coverage. The preview uses the assignment rules and never saves changes, sends alerts, or edits rep settings.
+
 ## Sales chatbot via OpenRouter
 
-On GitHub Pages, open **Sales chatbot** and connect your own OpenRouter key. The key is used directly with OpenRouter and kept in tab memory until refresh or sign-out. For the local FastAPI edition, set OPENROUTER_API_KEY in your .env, then start or restart the server. OPENROUTER_MODEL defaults to openrouter/free and can be set to another OpenRouter model ID. Select **Sales chatbot** in the sidebar. Chat uses a bounded conversation history and either one accessible lead or up to 20 of the highest-ranked leads you can access. It sends the necessary structured demo details to OpenRouter and uses read-only access. Promotional drafts remain in the separate consent-gated Copilot.
+On GitHub Pages, open **Sales chatbot** and connect your own OpenRouter key. The key is used directly with OpenRouter and kept in tab memory until refresh or sign-out. For the local FastAPI edition, set OPENROUTER_API_KEY in your .env, then start or restart the server. OPENROUTER_MODEL defaults to openrouter/free and can be set to another OpenRouter model ID. Select **Sales chatbot** in the sidebar. Chat uses a bounded conversation history and either one accessible lead or up to 20 of the highest-ranked leads you can access. It sends the necessary structured demo details to OpenRouter and uses read-only access. Promotional drafts remain in the separate consent-gated Copilot. Choose **Next best action** in a lead’s Copilot tab for an OpenRouter recommendation based on that lead, its status, consent and pending follow-up dates. The app shows a labeled template if a key is missing or the provider is unavailable.
 
 ## How it works
 
@@ -51,9 +81,9 @@ React workspace ← FastAPI ← PostgreSQL ← priority routing and assignment
 
 - **Qualification.** Seven configurable weighted factors produce an auditable 0–100 score. Default priority bands are High at 75+, Medium at 50–74 and Low under 50. Qualification starts at 65 by default and holds leads with missing required fields or suspected duplication. A new policy version applies to new decisions while preserving past scoring explanations.
 - **Routing.** The agent sorts by priority, score, age and stable ID. It runs after capture and reroutes waiting leads when capacity is released or eligibility changes. Territory, availability and capacity are hard checks. Specialization and segment fit contribute to the match. One write transaction serializes routing, preventing two leads from consuming one remaining rep slot. The app holds suspected duplicates for review and records policy/routing decisions.
-- **AI.** With an optional OpenAI key, the intake agent classifies unstructured inquiry text against approved categories. It can use a bounded, read-only organization lookup before returning its findings. The model also generates scoped copilot responses. In its absence or on failure, rules-based classification and labeled templates keep the workflow usable. The model has no direct database or messaging access. A scikit-learn logistic regression estimates opportunity conversion using a seeded synthetic dataset. The Agent activity screen shows a real holdout calculation for this synthetic model. Performance on these fixtures does not establish real sales accuracy.
+- **AI.** With an optional OpenAI or OpenRouter key, intake uses model-assisted classification against approved categories. CSV preview uses deterministic extraction to keep batch imports repeatable. It can use a bounded, read-only organization lookup before returning its findings. The model also generates scoped copilot responses. In its absence or on failure, rules-based classification and labeled templates keep the workflow usable. The model has no direct database or messaging access. A scikit-learn logistic regression estimates opportunity conversion using a seeded synthetic dataset. The Agent activity screen shows a real holdout calculation for this synthetic model. Performance on these fixtures does not establish real sales accuracy.
 - **Data and privacy.** Prospects, reps, interactions, consent states and conversion outcomes are fictional. Three public organization records in demo/organizations.json support a separate read-only reference directory. Their Wikidata item URLs are recorded individually. Wikidata structured data is [CC0](https://www.wikidata.org/wiki/Wikidata:Data_access). Clinical records and unauthorized contact data are outside the demo.
-- **Prototype limits.** PDF extraction supports text PDFs. TXT and vCard files are also supported. Scanned cards require manual entry. External CRM intake is demonstrated through the authenticated lead API. The single-workspace demo uses one manager role and one signed-in representative identity. Authenticated production credentials are configurable. Promotional drafts are internal, with promotional email as the demo consent channel. The attendance of the hosted worker affects reminder timing. The reminder scanner catches up after restart.
+- **Prototype limits.** PDF extraction supports text PDFs. TXT and vCard files are also supported. JPG, PNG, and WebP business cards are read with browser-based Tesseract OCR. The reader downloads its English OCR assets on first use. Only extracted text is passed into the enrichment form. External CRM intake is demonstrated through the authenticated lead API. The single-workspace demo uses one manager role and one signed-in representative identity. Authenticated production credentials are configurable. Promotional drafts are internal, with promotional email as the demo consent channel. The attendance of the hosted worker affects reminder timing. The reminder scanner catches up after restart.
 
 ## API
 

@@ -46,6 +46,12 @@ class Rep(Base):
     performance = Column(Float, nullable=False)
 
 
+class RepTerritory(Base):
+    __tablename__ = "rep_territory"
+    rep_id = Column(Integer, ForeignKey("reps.id"), primary_key=True)
+    cities = Column(JSON, nullable=False)
+
+
 class Lead(Base):
     __tablename__ = "leads"
     id = Column(Integer, primary_key=True)
